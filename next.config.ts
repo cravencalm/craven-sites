@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       // Mirror cravensites.co.uk -> cravensites.com (301 Permanent Redirect preserving path & query)
+      // Note: www <-> apex canonicalization on cravensites.com is handled directly by Vercel Domains
+      // to avoid conflicting with whichever primary domain (apex or www) is chosen in Vercel.
       {
         source: "/:path*",
         has: [
@@ -23,18 +25,6 @@ const nextConfig: NextConfig = {
           {
             type: "host",
             value: "www.cravensites.co.uk",
-          },
-        ],
-        destination: `${PRIMARY_ORIGIN}/:path*`,
-        statusCode: 301,
-      },
-      // Canonicalize www.cravensites.com -> cravensites.com
-      {
-        source: "/:path*",
-        has: [
-          {
-            type: "host",
-            value: "www.cravensites.com",
           },
         ],
         destination: `${PRIMARY_ORIGIN}/:path*`,
