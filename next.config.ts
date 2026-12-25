@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 
-const PRIMARY_ORIGIN = "https://cravensites.com";
+const PRIMARY_ORIGIN = "https://www.cravensites.com";
 
 const nextConfig: NextConfig = {
   async redirects() {

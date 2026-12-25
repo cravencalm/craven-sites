@@ -8,6 +8,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 1,
+      images: [
+        `${SITE_CONFIG.url}/logo-full.png`,
+        `${SITE_CONFIG.url}/logo-banner.jpg`,
+      ],
     },
   ];
 }

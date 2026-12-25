@@ -1,6 +1,8 @@
 import Image from "next/image";
+import Link from "next/link";
 import {
   FiArrowUpRight,
+  FiChevronDown,
   FiGlobe,
   FiLayout,
   FiMail,
@@ -15,31 +17,34 @@ const SERVICES = [
     icon: FiLayout,
     title: "Web Design & Build",
     description:
-      "Clean, modern websites built around your business—fast to load and easy to use on phones, tablets, and desktops.",
+      "Clean, bespoke business websites and redesigns built around your brand—fast to load and effortless to use on phones, tablets, and desktops.",
   },
   {
     icon: FiShoppingBag,
-    title: "Online Shops",
+    title: "Online Shops & E-Commerce",
     description:
-      "Straightforward e-commerce and secure online payments for physical products, bookings, or digital downloads.",
+      "Straightforward online stores and secure payment checkouts for physical products, local bookings, or digital downloads.",
   },
   {
     icon: FiGlobe,
-    title: "Domains, Hosting & Care",
+    title: "Domains, SEO & Ongoing Care",
     description:
-      "Everything set up properly from day one—domains, SSL security, search engine basics, and help whenever you need updates.",
+      "Everything set up properly from day one—domains, SSL security, Google search foundations, fast hosting, and help whenever you need updates.",
   },
 ];
 
 export default function HomePage() {
   return (
     <div className="site-shell">
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
       <div className="ambient-glow" aria-hidden="true" />
 
       {/* Header */}
       <header className="site-header">
         <div className="container nav-inner">
-          <a href="#" className="brand-mark" aria-label="Craven Sites Home">
+          <Link href="/" className="brand-mark" aria-label="Craven Sites Home">
             <Image
               src="/logo-mark.png"
               alt="Craven Sites logo"
@@ -51,11 +56,12 @@ export default function HomePage() {
             <span className="brand-title">
               <strong>CRAVEN</strong> SITES
             </span>
-          </a>
+          </Link>
 
           <nav className="nav-links" aria-label="Primary">
             <a href="#services">Services</a>
             <a href="#work">Work</a>
+            <a href="#faq">FAQ</a>
             <a href="#contact" className="nav-cta">
               Get in Touch
             </a>
@@ -63,19 +69,22 @@ export default function HomePage() {
         </div>
       </header>
 
-      <main>
+      <main id="main-content">
         {/* Hero */}
-        <section className="hero-section">
+        <section className="hero-section" aria-labelledby="hero-heading">
           <div className="container hero-grid">
             <div className="hero-copy">
-              <p className="hero-kicker">Web Design &amp; Development &bull; Skipton</p>
-              <h1 className="hero-title">
+              <p className="hero-kicker">
+                Web Design &amp; Development &bull; Skipton, North Yorkshire
+              </p>
+              <h1 id="hero-heading" className="hero-title">
                 Clean, modern websites built to help your business <em>stand out</em>.
               </h1>
               <p className="hero-lead">
-                Independent web design and development based in Skipton, North Yorkshire. Whether
-                you need a fresh business website, an online shop, or a redesign, we keep things
-                simple, fast, and stress-free.
+                Independent web design and development studio based in Skipton, working with
+                businesses across Craven, North Yorkshire, and the UK. Whether you need a new
+                business website, an online shop, or a fresh redesign, we keep things simple, fast,
+                and stress-free.
               </p>
 
               <div className="hero-actions">
@@ -91,9 +100,10 @@ export default function HomePage() {
             <div className="hero-logo-card">
               <Image
                 src="/logo-full.png"
-                alt="Craven Sites — Web Design & Development • Skipton"
+                alt="Craven Sites — Bespoke Web Design & Development in Skipton, North Yorkshire"
                 width={500}
                 height={306}
+                sizes="(max-width: 900px) 85vw, 360px"
                 priority
                 className="hero-full-logo"
               />
@@ -102,12 +112,15 @@ export default function HomePage() {
         </section>
 
         {/* Services */}
-        <section id="services" className="section section-alt">
+        <section id="services" className="section section-alt" aria-labelledby="services-heading">
           <div className="container">
             <div className="section-header">
-              <h2 className="section-title">What we do</h2>
+              <h2 id="services-heading" className="section-title">
+                What we do
+              </h2>
               <p className="section-subtitle">
-                Everything you need to get online properly, without jargon or unnecessary bloat.
+                Everything you need to get your business online properly, without jargon or
+                unnecessary bloat.
               </p>
             </div>
 
@@ -116,7 +129,7 @@ export default function HomePage() {
                 const Icon = service.icon;
                 return (
                   <article key={service.title} className="service-card">
-                    <span className="card-icon-wrap">
+                    <span className="card-icon-wrap" aria-hidden="true">
                       <Icon />
                     </span>
                     <h3>{service.title}</h3>
@@ -129,12 +142,14 @@ export default function HomePage() {
         </section>
 
         {/* Recent Work */}
-        <section id="work" className="section">
+        <section id="work" className="section" aria-labelledby="work-heading">
           <div className="container">
             <div className="section-header">
-              <h2 className="section-title">Recent work</h2>
+              <h2 id="work-heading" className="section-title">
+                Recent work
+              </h2>
               <p className="section-subtitle">
-                Websites designed and built by Craven Sites.
+                Bespoke websites and digital stores designed and built by Craven Sites.
               </p>
             </div>
 
@@ -158,9 +173,10 @@ export default function HomePage() {
                     href="https://www.cravencalm.com"
                     target="_blank"
                     rel="noopener noreferrer"
+                    aria-label="Visit Craven Calm website (opens in a new tab)"
                     className="btn btn-secondary work-btn"
                   >
-                    Visit Website <FiArrowUpRight />
+                    Visit Craven Calm <FiArrowUpRight aria-hidden="true" />
                   </a>
                 </div>
               </article>
@@ -185,9 +201,10 @@ export default function HomePage() {
                     href="https://widowscrow.com"
                     target="_blank"
                     rel="noopener noreferrer"
+                    aria-label="Visit Widow's Crow website (opens in a new tab)"
                     className="btn btn-secondary work-btn"
                   >
-                    Visit Website <FiArrowUpRight />
+                    Visit Widow&apos;s Crow <FiArrowUpRight aria-hidden="true" />
                   </a>
                 </div>
               </article>
@@ -195,26 +212,59 @@ export default function HomePage() {
           </div>
         </section>
 
+        {/* FAQ */}
+        <section id="faq" className="section section-alt" aria-labelledby="faq-heading">
+          <div className="container">
+            <div className="section-header">
+              <h2 id="faq-heading" className="section-title">
+                Frequently asked questions
+              </h2>
+              <p className="section-subtitle">
+                Straight answers about getting a website built or refreshed for your business.
+              </p>
+            </div>
+
+            <div className="faq-list">
+              {SITE_CONFIG.faqs.map((faq) => (
+                <details key={faq.question} className="faq-item">
+                  <summary className="faq-question">
+                    <span>{faq.question}</span>
+                    <FiChevronDown className="faq-chevron" aria-hidden="true" />
+                  </summary>
+                  <p className="faq-answer">{faq.answer}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* Contact */}
-        <section id="contact" className="section section-alt">
+        <section id="contact" className="section" aria-labelledby="contact-heading">
           <div className="container contact-grid">
             <div className="contact-copy">
-              <h2 className="section-title">Get in touch</h2>
+              <h2 id="contact-heading" className="section-title">
+                Get in touch
+              </h2>
               <p className="section-subtitle">
-                Have a website in mind or want to refresh an existing one? Send a quick message and
-                we&apos;ll get back to you.
+                Have a new website in mind or want to refresh an existing one? Send a quick message
+                and we&apos;ll get back to you.
               </p>
 
               <div className="contact-info">
                 <a href={`mailto:${SITE_CONFIG.email}`} className="info-item link">
-                  <FiMail className="info-icon" />
+                  <FiMail className="info-icon" aria-hidden="true" />
                   <span>{SITE_CONFIG.email}</span>
                 </a>
                 <div className="info-item">
-                  <FiMapPin className="info-icon" />
+                  <FiMapPin className="info-icon" aria-hidden="true" />
                   <span>{SITE_CONFIG.location}</span>
                 </div>
               </div>
+
+              <p className="area-note">
+                Working with local businesses in Skipton, Settle, Grassington, Ilkley, Keighley,
+                Harrogate, across North Yorkshire, and nationwide.
+              </p>
             </div>
 
             <div className="contact-card">
@@ -238,9 +288,18 @@ export default function HomePage() {
             <span>&copy; {new Date().getFullYear()} Craven Sites</span>
           </div>
 
+          <nav className="footer-nav" aria-label="Footer">
+            <a href="#services">Services</a>
+            <a href="#work">Work</a>
+            <a href="#faq">FAQ</a>
+            <a href="#contact">Contact</a>
+          </nav>
+
           <div className="footer-right">
             <span>Skipton, North Yorkshire</span>
-            <span className="dot">&bull;</span>
+            <span className="dot" aria-hidden="true">
+              &bull;
+            </span>
             <span>cravensites.com</span>
           </div>
         </div>
