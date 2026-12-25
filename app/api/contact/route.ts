@@ -1,6 +1,10 @@
 import { NextResponse } from "next/server";
 import { SITE_CONFIG } from "@/lib/site";
 
+const WEB3FORMS_ACCESS_KEY =
+  process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY ||
+  "2d643669-f5db-4141-8964-748d7e0953ab";
+
 interface ContactPayload {
   name?: string;
   email?: string;
@@ -29,12 +33,35 @@ export async function POST(request: Request) {
       );
     }
 
-    console.info("[Craven Sites Enquiry]", {
-      name,
-      email,
-      message,
-      receivedAt: new Date().toISOString(),
+    const upstream = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify({
+        access_key: WEB3FORMS_ACCESS_KEY,
+        subject: `New Craven Sites Enquiry from ${name}`,
+        from_name: "Craven Sites Website",
+        replyto: email,
+        name,
+        email,
+        message,
+      }),
     });
+
+    const data = (await upstream.json()) as { success?: boolean; message?: string };
+
+    if (!upstream.ok || !data.success) {
+      return NextResponse.json(
+        {
+          error:
+            data.message ||
+            `Unable to send your message right now. Please email ${SITE_CONFIG.email}.`,
+        },
+        { status: 502 }
+      );
+    }
 
     return NextResponse.json({
       ok: true,

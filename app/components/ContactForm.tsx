@@ -3,35 +3,64 @@
 import { useState, type FormEvent } from "react";
 import { FiArrowRight, FiCheckCircle } from "react-icons/fi";
 
+const WEB3FORMS_ACCESS_KEY =
+  process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY ||
+  "2d643669-f5db-4141-8964-748d7e0953ab";
+
 export default function ContactForm({ studioEmail }: { studioEmail: string }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
+  const [botcheck, setBotcheck] = useState(false);
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [feedback, setFeedback] = useState("");
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    const trimmedName = name.trim();
+    const trimmedEmail = email.trim();
+    const trimmedMessage = message.trim();
+
+    if (!trimmedName || !trimmedEmail || !trimmedMessage) {
+      setStatus("error");
+      setFeedback("Please fill in your name, email, and message.");
+      return;
+    }
+
     setStatus("submitting");
     setFeedback("");
 
     try {
-      const res = await fetch("/api/contact", {
+      const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, message }),
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          subject: `New Craven Sites Enquiry from ${trimmedName}`,
+          from_name: "Craven Sites Website",
+          replyto: trimmedEmail,
+          name: trimmedName,
+          email: trimmedEmail,
+          message: trimmedMessage,
+          botcheck,
+        }),
       });
 
-      const data = (await res.json()) as { ok?: boolean; message?: string; error?: string };
+      const data = (await res.json()) as { success?: boolean; message?: string };
 
-      if (!res.ok) {
+      if (!res.ok || !data.success) {
         setStatus("error");
-        setFeedback(data.error || "Something went wrong. Please try again.");
+        setFeedback(
+          data.message || `Couldn't send message — please email ${studioEmail} directly.`
+        );
         return;
       }
 
       setStatus("success");
-      setFeedback(data.message || "Thanks for getting in touch — I'll get back to you soon.");
+      setFeedback("Thanks for getting in touch — we'll get back to you shortly.");
       setName("");
       setEmail("");
       setMessage("");
@@ -43,6 +72,17 @@ export default function ContactForm({ studioEmail }: { studioEmail: string }) {
 
   return (
     <form className="enquiry-form" onSubmit={handleSubmit}>
+      <input
+        type="checkbox"
+        name="botcheck"
+        checked={botcheck}
+        onChange={(e) => setBotcheck(e.target.checked)}
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        style={{ display: "none" }}
+      />
+
       <div className="form-row">
         <div className="form-group">
           <label htmlFor="name" className="form-label">
